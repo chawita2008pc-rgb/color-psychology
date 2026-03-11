@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Flame, ShieldCheck, Sun, Leaf, Zap, Wand2, Crown, ShoppingBag, Coffee, Plane, Smartphone, Wifi, Building2, Award, Landmark, Wallet, Droplet } from 'lucide-react';
+import { GlowingEffect } from '@/components/ui/glowing-effect';
 
 const colorsData = [
   {
@@ -7,7 +8,7 @@ const colorsData = [
     name: 'Red',
     hex: '#ef4444',
     bgClass: 'bg-red-500',
-    textClass: 'text-red-500',
+    textClass: 'text-red-400',
     borderClass: 'border-red-500',
     emotions: ['Passion', 'Energy', 'Urgency', 'Appetite'],
     brand: 'Mostaza',
@@ -19,7 +20,7 @@ const colorsData = [
     name: 'Blue',
     hex: '#3b82f6',
     bgClass: 'bg-blue-500',
-    textClass: 'text-blue-500',
+    textClass: 'text-blue-400',
     borderClass: 'border-blue-500',
     emotions: ['Trust', 'Security', 'Calm', 'Professionalism'],
     brand: 'YPF',
@@ -31,7 +32,7 @@ const colorsData = [
     name: 'Yellow',
     hex: '#eab308',
     bgClass: 'bg-yellow-500',
-    textClass: 'text-yellow-500',
+    textClass: 'text-yellow-400',
     borderClass: 'border-yellow-500',
     emotions: ['Optimism', 'Warmth', 'Clarity', 'Innovation'],
     brand: 'Mercado Libre',
@@ -43,7 +44,7 @@ const colorsData = [
     name: 'Green',
     hex: '#22c55e',
     bgClass: 'bg-green-500',
-    textClass: 'text-green-500',
+    textClass: 'text-green-400',
     borderClass: 'border-green-500',
     emotions: ['Growth', 'Health', 'Nature', 'Freshness'],
     brand: 'Globant',
@@ -55,7 +56,7 @@ const colorsData = [
     name: 'Orange',
     hex: '#f97316',
     bgClass: 'bg-orange-500',
-    textClass: 'text-orange-500',
+    textClass: 'text-orange-400',
     borderClass: 'border-orange-500',
     emotions: ['Enthusiasm', 'Friendliness', 'Action', 'Confidence'],
     brand: 'Naranja X',
@@ -67,7 +68,7 @@ const colorsData = [
     name: 'Purple',
     hex: '#a855f7',
     bgClass: 'bg-purple-500',
-    textClass: 'text-purple-500',
+    textClass: 'text-purple-400',
     borderClass: 'border-purple-500',
     emotions: ['Creativity', 'Luxury', 'Wisdom', 'Magic'],
     brand: 'Mimo & Co',
@@ -78,9 +79,9 @@ const colorsData = [
     id: 'black',
     name: 'Black',
     hex: '#171717',
-    bgClass: 'bg-neutral-900',
-    textClass: 'text-neutral-900',
-    borderClass: 'border-neutral-900',
+    bgClass: 'bg-neutral-700',
+    textClass: 'text-neutral-300',
+    borderClass: 'border-neutral-600',
     emotions: ['Elegance', 'Power', 'Sophistication', 'Mystery'],
     brand: 'La Dolfina',
     brandDesc: 'High-end polo lifestyle brand. Black is used to project exclusivity, luxury, and timeless elegance.',
@@ -91,7 +92,7 @@ const colorsData = [
     name: 'Pink',
     hex: '#ec4899',
     bgClass: 'bg-pink-500',
-    textClass: 'text-pink-500',
+    textClass: 'text-pink-400',
     borderClass: 'border-pink-500',
     emotions: ['Playful', 'Sweet', 'Youthful', 'Feminine'],
     brand: 'Todo Moda',
@@ -103,7 +104,7 @@ const colorsData = [
     name: 'Brown',
     hex: '#92400e',
     bgClass: 'bg-amber-800',
-    textClass: 'text-amber-800',
+    textClass: 'text-amber-600',
     borderClass: 'border-amber-800',
     emotions: ['Tradition', 'Comfort', 'Reliability', 'Earthy'],
     brand: 'Havanna',
@@ -115,7 +116,7 @@ const colorsData = [
     name: 'Light Blue',
     hex: '#38bdf8',
     bgClass: 'bg-sky-400',
-    textClass: 'text-sky-500',
+    textClass: 'text-sky-400',
     borderClass: 'border-sky-400',
     emotions: ['Patriotism', 'Freedom', 'Tranquility', 'Openness'],
     brand: 'Aerolíneas Argentinas',
@@ -127,7 +128,7 @@ const colorsData = [
     name: 'Magenta',
     hex: '#d946ef',
     bgClass: 'bg-fuchsia-500',
-    textClass: 'text-fuchsia-500',
+    textClass: 'text-fuchsia-400',
     borderClass: 'border-fuchsia-500',
     emotions: ['Disruptive', 'Vibrant', 'Modern', 'Bold'],
     brand: 'Ualá',
@@ -139,7 +140,7 @@ const colorsData = [
     name: 'Teal',
     hex: '#14b8a6',
     bgClass: 'bg-teal-500',
-    textClass: 'text-teal-500',
+    textClass: 'text-teal-400',
     borderClass: 'border-teal-500',
     emotions: ['Dynamic', 'Connectivity', 'Refreshing', 'Tech-forward'],
     brand: 'Personal',
@@ -151,7 +152,7 @@ const colorsData = [
     name: 'Gray',
     hex: '#64748b',
     bgClass: 'bg-slate-500',
-    textClass: 'text-slate-500',
+    textClass: 'text-slate-400',
     borderClass: 'border-slate-500',
     emotions: ['Industrial', 'Sleek', 'Professional', 'Neutral'],
     brand: 'Techint',
@@ -163,7 +164,7 @@ const colorsData = [
     name: 'Gold',
     hex: '#fbbf24',
     bgClass: 'bg-amber-400',
-    textClass: 'text-amber-600',
+    textClass: 'text-amber-400',
     borderClass: 'border-amber-400',
     emotions: ['Prestige', 'Quality', 'Wealth', 'Classic'],
     brand: 'Felfort',
@@ -175,7 +176,7 @@ const colorsData = [
     name: 'Navy',
     hex: '#312e81',
     bgClass: 'bg-indigo-900',
-    textClass: 'text-indigo-900',
+    textClass: 'text-indigo-400',
     borderClass: 'border-indigo-900',
     emotions: ['Authority', 'Trust', 'Corporate', 'Stability'],
     brand: 'Banco Macro',
@@ -187,7 +188,7 @@ const colorsData = [
     name: 'Lime',
     hex: '#a3e635',
     bgClass: 'bg-lime-400',
-    textClass: 'text-lime-600',
+    textClass: 'text-lime-400',
     borderClass: 'border-lime-400',
     emotions: ['Crypto', 'Youth', 'Energy', 'Innovation'],
     brand: 'Lemon Cash',
@@ -199,7 +200,7 @@ const colorsData = [
     name: 'White',
     hex: '#ffffff',
     bgClass: 'bg-neutral-300',
-    textClass: 'text-neutral-600',
+    textClass: 'text-neutral-300',
     borderClass: 'border-neutral-300',
     emotions: ['Purity', 'Health', 'Simplicity', 'Honesty'],
     brand: 'La Serenísima',
@@ -210,20 +211,20 @@ const colorsData = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 font-sans selection:bg-neutral-200">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-neutral-800">
       <div className="max-w-7xl mx-auto px-6 py-20">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center max-w-3xl mx-auto mb-20"
         >
-          <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight text-neutral-950 mb-6">
+          <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">
             Color Psychology
           </h1>
-          <p className="text-xl md:text-2xl text-neutral-500 font-light leading-relaxed">
+          <p className="text-xl md:text-2xl text-neutral-400 font-light leading-relaxed">
             How colors transmit emotions and shape brand identity, featuring iconic examples from Argentina.
           </p>
         </motion.div>
@@ -238,57 +239,71 @@ export default function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-                className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-neutral-100 overflow-hidden flex flex-col h-full"
+                className="group"
               >
-                {/* Top Accent Line */}
-                <div className={`absolute top-0 left-0 right-0 h-2 ${color.bgClass}`} />
-                
-                {/* Header: Icon & Name */}
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-2xl ${color.bgClass}/10 flex items-center justify-center`}>
-                      <Icon className={`w-6 h-6 ${color.textClass}`} />
-                    </div>
-                    <h2 className="font-display text-3xl font-bold tracking-tight">
-                      {color.name}
-                    </h2>
-                  </div>
-                  <span className="font-mono text-xs text-neutral-400 font-medium tracking-wider uppercase">
-                    {color.hex}
-                  </span>
-                </div>
+                <div className="relative h-full rounded-3xl border border-neutral-800 p-2">
+                  <GlowingEffect
+                    spread={40}
+                    glow={true}
+                    disabled={false}
+                    proximity={64}
+                    inactiveZone={0.01}
+                    borderWidth={3}
+                  />
+                  <div className="relative flex flex-col h-full bg-neutral-950 rounded-[1.375rem] p-8 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
 
-                {/* Emotions */}
-                <div className="mb-8">
-                  <h3 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-4">
-                    Emotions Transmitted
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {color.emotions.map((emotion) => (
-                      <span 
-                        key={emotion}
-                        className={`px-3 py-1 rounded-full text-sm font-medium ${color.bgClass}/10 ${color.textClass}`}
-                      >
-                        {emotion}
+                    {/* Top Accent Line */}
+                    <div className={`absolute top-0 left-0 right-0 h-1.5 ${color.bgClass} rounded-t-[1.375rem]`} />
+
+                    {/* Header: Icon & Name */}
+                    <div className="flex items-center justify-between mb-8 mt-2">
+                      <div className="flex items-center gap-4">
+                        <div className={`w-12 h-12 rounded-2xl bg-neutral-800 flex items-center justify-center`}>
+                          <Icon className={`w-6 h-6 ${color.textClass}`} />
+                        </div>
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-white">
+                          {color.name}
+                        </h2>
+                      </div>
+                      <span className="font-mono text-xs text-neutral-500 font-medium tracking-wider uppercase">
+                        {color.hex}
                       </span>
-                    ))}
-                  </div>
-                </div>
+                    </div>
 
-                {/* Brand Example */}
-                <div className="mt-auto pt-6 border-t border-neutral-100">
-                  <h3 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">
-                    Argentine Brand Example
-                  </h3>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className={`w-2 h-2 rounded-full ${color.bgClass}`} />
-                    <span className="font-display font-bold text-xl text-neutral-900">
-                      {color.brand}
-                    </span>
+                    {/* Emotions */}
+                    <div className="mb-8">
+                      <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4">
+                        Emotions Transmitted
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {color.emotions.map((emotion) => (
+                          <span
+                            key={emotion}
+                            className={`px-3 py-1 rounded-full text-sm font-medium bg-neutral-800 ${color.textClass}`}
+                          >
+                            {emotion}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Brand Example */}
+                    <div className="mt-auto pt-6 border-t border-neutral-800">
+                      <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-3">
+                        Argentine Brand Example
+                      </h3>
+                      <div className="flex items-baseline gap-2 mb-2">
+                        <span className={`w-2 h-2 rounded-full ${color.bgClass} shrink-0`} />
+                        <span className="font-display font-bold text-xl text-white">
+                          {color.brand}
+                        </span>
+                      </div>
+                      <p className="text-neutral-400 leading-relaxed text-sm">
+                        {color.brandDesc}
+                      </p>
+                    </div>
+
                   </div>
-                  <p className="text-neutral-600 leading-relaxed text-sm">
-                    {color.brandDesc}
-                  </p>
                 </div>
               </motion.div>
             );
@@ -296,16 +311,17 @@ export default function App() {
         </div>
 
         {/* Footer */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
-          className="mt-20 text-center border-t border-neutral-200 pt-8"
+          className="mt-20 text-center border-t border-neutral-800 pt-8"
         >
-          <p className="text-neutral-400 text-sm">
+          <p className="text-neutral-600 text-sm">
             Designed to illustrate the power of color in branding and marketing.
           </p>
         </motion.div>
+
       </div>
     </div>
   );
